@@ -1,0 +1,16 @@
+services:
+  streamlit-portal:
+    build: .
+    container_name: streamlit_portal
+    ports:
+      - "8501:8501"
+    env_file:
+      - .env
+    volumes:
+      # Optional: Sync local code changes without rebuilding during development
+      - .:/app
+      - hf_cache:/root/.cache/huggingface
+    restart: unless-stopped
+
+volumes:
+  hf_cache:

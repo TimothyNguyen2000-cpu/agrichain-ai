@@ -1,0 +1,44 @@
+# --- Secrets & Environment Variables (CRITICAL) ---
+.env
+.env.*
+*.pem
+*.key
+
+# --- Python Cache & Virtual Environments ---
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.Python
+pip-log.txt
+
+# --- AI / ML Artifacts, Vector Stores & Data ---
+# Ignore local FAISS/Chroma index folders if generated at runtime
+faiss_index/
+chroma_db/
+*.faiss
+*.pkl
+# Ignore large local model weights or checkpoints (e.g., .h5, .keras, .pt)
+*.h5
+*.keras
+*.pt
+*.bin
+# Ignore NLTK data if downloaded locally
+nltk_data/
+
+# --- Streamlit & Jupyter ---
+.streamlit/secrets.toml
+.ipynb_checkpoints/
+
+# --- Docker ---
+# Keep Dockerfile and docker-compose.yml tracked, ignore local overrides
+docker-compose.override.yml
+
+# --- OS & IDE Files ---
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
